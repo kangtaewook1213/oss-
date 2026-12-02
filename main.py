@@ -2,7 +2,7 @@
 
 실행: python main.py
 - 창 하나 안에서 홈(달력) / 할 일 / 칼로리 / 인바디 / 주간 리포트를 오간다.
-- 화면은 home.py의 build_xxx 함수다. (2단계에서 각 기능 파일로 옮김)
+- 홈 화면은 home.py, 나머지 화면은 각 기능 파일의 build_xxx 함수다.
 - 색, 글꼴, 공통 위젯은 ui.py에 있다.
 - 선택한 날짜(app.selected)는 모든 화면이 함께 쓴다.
 """
@@ -10,19 +10,21 @@ import tkinter as tk
 import traceback
 from datetime import date, datetime
 
+import body_tracker
 import calorie_diary
 import daily_todo
 import home
 import ui
+import weekly_summary
 from config import ensure_data_files
 
 # (이름, 메뉴에 보이는 글자, 메뉴 표시 색, 화면을 만드는 함수)
 PAGES = [
     ("home", "홈", ui.COLOR_PRIMARY, home.build_home),
-    ("todo", "할 일", ui.COLOR_TODO, home.build_todo),
-    ("calorie", "칼로리", ui.COLOR_INTAKE, home.build_calorie),
-    ("body", "인바디", ui.COLOR_BODY, home.build_body),
-    ("weekly", "주간 리포트", ui.COLOR_BURN, home.build_weekly),
+    ("todo", "할 일", ui.COLOR_TODO, daily_todo.build_todo),
+    ("calorie", "칼로리", ui.COLOR_INTAKE, calorie_diary.build_calorie),
+    ("body", "인바디", ui.COLOR_BODY, body_tracker.build_body),
+    ("weekly", "주간 리포트", ui.COLOR_BURN, weekly_summary.build_weekly),
 ]
 
 

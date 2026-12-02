@@ -1,22 +1,11 @@
-"""새 디자인 화면 모음 (1단계, #97).
+"""홈 화면: 달력과 선택한 날짜의 할 일 / 칼로리 / 인바디 요약.
 
-홈 화면(달력 + 선택한 날짜 요약)과 함께, 할 일 / 칼로리 / 인바디 / 주간 리포트 화면을
-각 담당자가 자기 파일로 옮기기 전까지 임시로 이곳에 둔다.
-2단계에서 아래 화면은 각 기능 파일로 옮겨지고, 이 파일에는 홈 화면만 남는다.
-    build_todo     -> daily_todo.py
-    build_calorie  -> calorie_diary.py
-    build_body     -> body_tracker.py
-    build_weekly   -> weekly_summary.py
-
-모든 화면은 build_xxx(app, parent) 형태이며 main.App 안에서 그려진다.
-저장과 계산은 각 기능 파일의 함수를 그대로 쓰고, 여기서는 화면만 만든다.
+세 기능을 한 화면에 모아 보여주므로 어느 기능 파일에도 속하지 않는다.
+각 기능의 저장, 계산, 화면 조각은 해당 기능 파일의 함수를 불러 쓴다.
 """
 import calendar
-import csv
 import tkinter as tk
-import tkinter.font as tkfont
 from datetime import date, timedelta
-from tkinter import messagebox, ttk
 
 import body_tracker
 import calorie_diary
@@ -24,12 +13,6 @@ import daily_todo
 import ui
 import weekly_summary as ws
 
-SAVE_ERRORS = (ValueError, OSError, csv.Error)
-
-
-# ---------------------------------------------------------------
-# 홈 화면
-# ---------------------------------------------------------------
 CALENDAR_HEAD = ["일", "월", "화", "수", "목", "금", "토"]   # 달력 열 순서 (일요일 시작)
 
 
@@ -241,7 +224,7 @@ def build_day_panel(app, parent):
 
     shown = todos[:4]
     for todo in shown:
-        todo_row(app, body, day, todos, todo, compact=True)
+        daily_todo.todo_row(app, body, day, todos, todo, compact=True)
     if len(todos) > len(shown):
         ui.link(body, f"+ {len(todos) - len(shown)}개 더 보기",
                 lambda: app.show("todo")).pack(anchor="w", pady=(4, 0))
@@ -251,8 +234,8 @@ def build_day_panel(app, parent):
     title = tk.StringVar(master=body)
     box = ui.entry(add, title)
     box.pack(side="left", fill="x", expand=True, ipady=5)
-    box.bind("<Return>", lambda event: add_todo(app, day, todos, title.get()))
-    ui.button(add, "추가", lambda: add_todo(app, day, todos, title.get()), "soft",
+    box.bind("<Return>", lambda event: daily_todo.add_todo(app, day, todos, title.get()))
+    ui.button(add, "추가", lambda: daily_todo.add_todo(app, day, todos, title.get()), "soft",
               pady=5).pack(side="left", padx=(6, 0))
     app.autofocus(box)
 
@@ -277,7 +260,7 @@ def build_day_panel(app, parent):
     section_head(body, "인바디", ui.COLOR_BODY, lambda: app.show("body"))
     if record:
         bmi = body_tracker.calculate_bmi(record["height_cm"], record["weight_kg"])
-        category = bmi_category(bmi)
+        category = body_tracker.bmi_category(bmi)
         ui.label(body, f"체중 {record['weight_kg']:g} kg  ·  BMI {bmi} ({category})",
                  "bold").pack(anchor="w")
         ui.label(body, f"골격근량 {record['skeletal_muscle_mass_kg']:g} kg  ·  "
@@ -317,6 +300,7 @@ def balance_bar(parent, intake, burn):
 
     canvas.bind("<Configure>", draw)
     return canvas
+<<<<<<< HEAD
 
 
 # ---------------------------------------------------------------
@@ -813,3 +797,5 @@ def build_weekly(app, parent):
         link = ui.label(row, item["title"], "body", anchor="w", cursor="hand2")
         link.pack(side="left", fill="x", expand=True, padx=8)
         link.bind("<Button-1>", lambda event, d=item["date"]: app.select(d, page="todo"))
+=======
+>>>>>>> cbeb1b84f3ea27b646a01b6e22ffd970f5e59db2
