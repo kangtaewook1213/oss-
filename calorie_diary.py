@@ -245,6 +245,7 @@ def build_calorie(app, parent):
 
     table.bind("<Double-1>", start_editing)
     table.bind("<Return>", start_editing)
+    table.bind("<Delete>", lambda event: delete())
     ui.label(actions, "두 번 누르면 수정할 수 있어요", "small").pack(side="left")
     ui.button(actions, "삭제", delete, "danger").pack(side="right")
     ui.button(actions, "선택한 기록 수정", start_editing, "soft").pack(side="right", padx=6)
