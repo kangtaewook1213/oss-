@@ -15,7 +15,7 @@ CALORIE_CSV = os.path.join(DATA_DIR, "calories.csv")
 TODO_CSV = os.path.join(DATA_DIR, "todo.csv")
 BODY_TRACKER_CSV = os.path.join(DATA_DIR, "body_tracker.csv")
 
-CALORIE_HEADER = ["id", "date", "type", "name", "kcal"]   # type: intake / burn
+CALORIE_HEADER = ["id", "date", "type", "name", "kcal"]   # 구분: intake / burn
 TODO_HEADER = ["id", "date", "title", "done"]             # done: true / false
 BODY_TRACKER_HEADER = [
     "id",
