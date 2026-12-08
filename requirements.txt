@@ -1,1 +1,3 @@
-matplotlib
+# Health Log는 Python 표준 라이브러리(tkinter, csv, datetime 등)만 사용합니다.
+# 따로 설치할 패키지가 없습니다.
+# (Linux에서 tkinter가 없다면: sudo apt install python3-tk)
